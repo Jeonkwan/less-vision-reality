@@ -14,3 +14,32 @@
       - xray_reality_public_key != 'REPLACE_WITH_PUBLIC_KEY'
       - xray_short_ids | length > 0
   no_log: true
+
+- name: Persist tcp_bbr module load
+  ansible.builtin.copy:
+    dest: /etc/modules-load.d/99-bbr.conf
+    content: "tcp_bbr\n"
+    owner: root
+    group: root
+    mode: "0644"
+
+- name: Load tcp_bbr kernel module
+  ansible.builtin.command:
+    cmd: modprobe tcp_bbr
+  changed_when: false
+  failed_when: false
+
+- name: Persist fq + tcp_bbr sysctl settings
+  ansible.builtin.copy:
+    dest: /etc/sysctl.d/99-bbr.conf
+    content: |
+      net.core.default_qdisc = fq
+      net.ipv4.tcp_congestion_control = bbr
+    owner: root
+    group: root
+    mode: "0644"
+
+- name: Apply fq + tcp_bbr sysctl settings
+  ansible.builtin.command:
+    cmd: sysctl -p /etc/sysctl.d/99-bbr.conf
+  changed_when: false
