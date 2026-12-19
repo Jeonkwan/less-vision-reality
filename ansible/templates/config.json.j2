@@ -1,4 +1,4 @@
-{%- set xray_effective_sni = (xray_sni | default('', true) | trim) or 'web.wechat.com' -%}
+{%- set xray_effective_sni = (xray_sni | default('', true) | trim) or 'aws.amazon.com' -%}
 {
   "log": {
     "loglevel": "warning"
@@ -14,12 +14,7 @@
           {
             "id": "{{ xray_uuid }}",
             "flow": "xtls-rprx-vision",
-            "email": "vision@less",
-            "shortIds": [
-              {% for sid in xray_short_ids %}
-              "{{ sid }}"{% if not loop.last %},{% endif %}
-              {% endfor %}
-            ]
+            "email": "vision@less"
           }
         ],
         "decryption": "none",
@@ -40,8 +35,7 @@
             {% for sid in xray_short_ids %}
             "{{ sid }}"{% if not loop.last %},{% endif %}
             {% endfor %}
-          ],
-          "spiderX": "/"
+          ]
         }
       }
     }

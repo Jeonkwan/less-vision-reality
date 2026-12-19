@@ -44,6 +44,12 @@ on:
         required: false
         default: ""
         type: string
+      xray_sni:
+        description: >-
+          Optional Reality decoy domain / TLS SNI override (defaults to aws.amazon.com).
+        required: false
+        default: ""
+        type: string
       deployment_mode:
         description: Selected Xray runtime
         required: false
@@ -109,6 +115,12 @@ on:
       xray_public_key:
         description: >-
           Optional Reality public key for overriding the environment secret.
+        required: false
+        type: string
+        default: ""
+      xray_sni:
+        description: >-
+          Optional Reality decoy domain / TLS SNI override (defaults to aws.amazon.com).
         required: false
         type: string
         default: ""
@@ -204,7 +216,7 @@ jobs:
       XRAY_SHORT_IDS: ${{ inputs.xray_short_ids || github.event.inputs.xray_short_ids || secrets.XRAY_SHORT_IDS }}
       XRAY_PRIVATE_KEY: ${{ inputs.xray_private_key || github.event.inputs.xray_private_key || secrets.XRAY_PRIVATE_KEY }}
       XRAY_PUBLIC_KEY: ${{ inputs.xray_public_key || github.event.inputs.xray_public_key || secrets.XRAY_PUBLIC_KEY }}
-      XRAY_SNI: ${{ secrets.XRAY_SNI != '' && secrets.XRAY_SNI || vars.XRAY_DECOY_SNI != '' && vars.XRAY_DECOY_SNI || '' }}
+      XRAY_SNI: ${{ inputs.xray_sni || github.event.inputs.xray_sni || secrets.XRAY_SNI || vars.XRAY_DECOY_SNI || '' }}
       HOST_SSH_PRIVATE_KEY: ${{ secrets.HOST_SSH_PRIVATE_KEY }}
       HOST_SSH_PUBLIC_KEY: ${{ secrets.HOST_SSH_PUBLIC_KEY }}
       REMOTE_SERVER_IP_ADDRESS: ${{ inputs.remote_server_ip_address || github.event.inputs.remote_server_ip_address }}
@@ -327,8 +339,8 @@ jobs:
 
           TLS_SNI="${XRAY_DOMAIN:-}"
           if [ -z "$TLS_SNI" ]; then
-            TLS_SNI="web.wechat.com"
-            echo "::notice::No XRAY_SNI secret detected; using default decoy domain ${TLS_SNI} for TLS SNI."
+            TLS_SNI="aws.amazon.com"
+            echo "::notice::No XRAY_SNI override detected; using default decoy domain ${TLS_SNI} for TLS SNI."
           fi
 
           CONNECTION_HOST="${REMOTE_SERVER_IP_ADDRESS:-}"

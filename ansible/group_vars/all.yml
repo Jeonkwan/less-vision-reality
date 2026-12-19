@@ -48,5 +48,5 @@ xray_short_ids: >-
 xray_reality_private_key: "{{ lookup('env', 'XRAY_PRIVATE_KEY') | default('REPLACE_WITH_PRIVATE_KEY', true) }}"
 xray_reality_public_key: "{{ lookup('env', 'XRAY_PUBLIC_KEY') | default('REPLACE_WITH_PUBLIC_KEY', true) }}"
 # Optional Server Name Indication value for Reality handshakes.
-# When omitted or empty, the deployment falls back to the default decoy domain `web.wechat.com`.
+# When omitted or empty, the deployment falls back to the default decoy domain `aws.amazon.com`.
 xray_sni: "{{ lookup('env', 'XRAY_SNI') | default('', true) }}"

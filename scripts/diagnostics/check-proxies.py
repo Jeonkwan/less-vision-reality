@@ -32,7 +32,7 @@ def main():
         outbounds = {
             name: {'type': 'vless', 'tag': name, 'server': name + '.mokamaker.site',
                    'server_port': 443, 'uuid': uuid, 'flow': 'xtls-rprx-vision',
-                   'tls': {'enabled': True, 'server_name': 'web.wechat.com',
+                   'tls': {'enabled': True, 'server_name': os.environ.get('XRAY_SNI', '').strip() or 'aws.amazon.com',
                            'utls': {'enabled': True, 'fingerprint': 'chrome'},
                            'reality': {'enabled': True, 'public_key': public, 'short_id': sid}}}
             for name in ('cream', 'decaf')

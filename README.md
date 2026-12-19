@@ -15,7 +15,7 @@ The **Deploy Xray Stack** workflow accepts a credential environment, target SSH
 address/user, `deployment_mode`, native `xray_version`, Docker
 `container_image_version`, and explicit `allow_runtime_switch`. Version defaults
 remain native 26.3.27 and Docker 26.3.27. Credentials are supplied by the selected
-environment or existing overrides; optional SNI falls back to `web.wechat.com`.
+environment or existing overrides; optional SNI falls back to `aws.amazon.com`.
 
 Use [setup](docs/setup.md), [operations](docs/operations.md) and
 [secrets management](docs/secrets-management.md) for details. `diagnose.yml` validates

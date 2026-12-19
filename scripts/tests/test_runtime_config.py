@@ -39,9 +39,27 @@ class ConfigCompatibility(unittest.TestCase):
                                                  xray_uuid='00000000-0000-4000-8000-000000000000',
                                                  xray_short_ids=['deadbeefcafebabe'],
                                                  xray_reality_private_key=private)
-                        self.assertEqual(json.loads(config)['inbounds'][0]['port'],
+                        parsed = json.loads(config)
+                        self.assertEqual(parsed['inbounds'][0]['port'],
                                          8443 if mode=='native' else 443)
+                        self.assertNotIn('shortIds', parsed['inbounds'][0]['settings']['clients'][0])
+                        reality = parsed['inbounds'][0]['streamSettings']['realitySettings']
+                        self.assertEqual(reality['dest'], 'aws.amazon.com:443')
+                        self.assertEqual(reality['serverNames'], ['aws.amazon.com'])
+                        self.assertNotIn('spiderX', reality)
                         candidate = directory / 'config.json'; candidate.write_text(config); candidate.chmod(0o600)
+                        result = subprocess.run([str(binary), 'run', '-test', '-config', str(candidate)],
+                                                capture_output=True, text=True)
+                        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                        override = template.render(xray_deployment_mode=mode, xray_host_port=8443,
+                                                   xray_container_port=443, xray_sni='itunes.apple.com',
+                                                   xray_uuid='00000000-0000-4000-8000-000000000000',
+                                                   xray_short_ids=['deadbeefcafebabe'],
+                                                   xray_reality_private_key=private)
+                        override_reality = json.loads(override)['inbounds'][0]['streamSettings']['realitySettings']
+                        self.assertEqual(override_reality['dest'], 'itunes.apple.com:443')
+                        self.assertEqual(override_reality['serverNames'], ['itunes.apple.com'])
+                        candidate.write_text(override); candidate.chmod(0o600)
                         result = subprocess.run([str(binary), 'run', '-test', '-config', str(candidate)],
                                                 capture_output=True, text=True)
                         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
