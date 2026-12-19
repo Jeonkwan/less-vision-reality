@@ -10,7 +10,7 @@
       "packet_encoding": "xudp",
       "tls": {
         "enabled": true,
-        "server_name": "web.wechat.com",
+        "server_name": "aws.amazon.com",
         "utls": {
           "enabled": true,
           "fingerprint": "chrome"
@@ -32,7 +32,7 @@
       "network": "tcp",
       "flow": "xtls-rprx-vision",
       "udp": true,
-      "servername": "web.wechat.com",
+      "servername": "aws.amazon.com",
       "alpn": [
         "h2",
         "http/1.1"
@@ -60,7 +60,7 @@
       "packet_encoding": "xudp",
       "tls": {
         "enabled": true,
-        "server_name": "web.wechat.com",
+        "server_name": "aws.amazon.com",
         "utls": {
           "enabled": true,
           "fingerprint": "chrome"
@@ -83,7 +83,7 @@
       "network": "tcp",
       "flow": "xtls-rprx-vision",
       "udp": true,
-      "servername": "web.wechat.com",
+      "servername": "aws.amazon.com",
       "alpn": [
         "h2",
         "http/1.1"
@@ -111,7 +111,7 @@
       "packet_encoding": "xudp",
       "tls": {
         "enabled": true,
-        "server_name": "web.wechat.com",
+        "server_name": "aws.amazon.com",
         "utls": {
           "enabled": true,
           "fingerprint": "chrome"
@@ -133,7 +133,7 @@
       "network": "tcp",
       "flow": "xtls-rprx-vision",
       "udp": true,
-      "servername": "web.wechat.com",
+      "servername": "aws.amazon.com",
       "alpn": [
         "h2",
         "http/1.1"
@@ -161,7 +161,7 @@
       "packet_encoding": "xudp",
       "tls": {
         "enabled": true,
-        "server_name": "web.wechat.com",
+        "server_name": "aws.amazon.com",
         "utls": {
           "enabled": true,
           "fingerprint": "chrome"
@@ -183,7 +183,7 @@
       "network": "tcp",
       "flow": "xtls-rprx-vision",
       "udp": true,
-      "servername": "web.wechat.com",
+      "servername": "aws.amazon.com",
       "alpn": [
         "h2",
         "http/1.1"
@@ -211,7 +211,7 @@
       "packet_encoding": "xudp",
       "tls": {
         "enabled": true,
-        "server_name": "web.wechat.com",
+        "server_name": "aws.amazon.com",
         "utls": {
           "enabled": true,
           "fingerprint": "chrome"
@@ -233,7 +233,7 @@
       "network": "tcp",
       "flow": "xtls-rprx-vision",
       "udp": true,
-      "servername": "web.wechat.com",
+      "servername": "aws.amazon.com",
       "alpn": [
         "h2",
         "http/1.1"

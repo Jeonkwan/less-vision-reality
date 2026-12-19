@@ -15,7 +15,7 @@ configured `xray_host_port` (443 by default) in the Lightsail firewall.
 
 Define target hosts under `xray_servers`. Supply credentials securely through Vault,
 environment variables or the selected GitHub Actions environment. Default SNI is
-`web.wechat.com`; `XRAY_SNI` or the existing Actions fallback variable overrides it.
+`aws.amazon.com`; `XRAY_SNI` or the existing Actions fallback variable overrides it.
 Keep SSH keys, personal client files, state and secrets outside tracked files.
 Local static checks need no AWS credentials or SSH keys. Live deployment requires
 an explicitly selected target and authorized scope; serving peers must stay healthy.
